@@ -1,0 +1,3 @@
+Submissions and pull requests for new university configurations and updates to existing ones are always welcome. Please follow the documentation below for creating a configuration file for your university/college. 
+
+**Please test your configuration with the current version of BannerJS before submitting a pull request**. While I will test all new configurations regardless, it is in everyone's best interest if the configuration has been tested before submitting a pull request, that way I am simply double-checking that everything works and can approve the merge.
