@@ -1,16 +1,18 @@
-# Class Data
-To get class data from the server for the following endpoints, the following steps need to be performed:
-1. Create a session ID. This can be any string, even an empty one.
-2. Perform a POST request to `https://prd-xereg.temple.edu/StudentRegistrationSsb/ssb/term/search` with the following params:
+This page contains documentation for the Banner endpoints used to retrieve data. Any required params to be sent with the request are included as well as what the optimal value (used by BannerJS for max performance).
+
+# Base URL
+Varies by school, see the config file for each university to find this.
+# Base path for all endpoints
+`/StudentRegistrationSsb/ssb`
+
+***
+The following 2 endpoints require both a session ID and cookie be sent with the request. Perform a POST request to `<base URL>/StudentRegistrationSsb/ssb/term/search` with the following params:
    * `term` - a valid term code
-   * `uniqueSessionId` - the session ID created in step 1
+   * `uniqueSessionId` - can be _any_ value, including an empty string. BannerJS uses the current time and random number generation to ensure uniqueness (important when performing concurrent requests in some methods).
 
-   Save the values from the `set-cookie` header.
+and save the values from the `set-cookie` header. Use the cookie value when performing a request to the following endpoints.
 
-3. Perform GET request at the endpoint below following the documentation using the Cookies obtained in Step 2
-
-**Note**: The base URL for the following endpoints is `https://prd-xereg.temple.edu/StudentRegistrationSsb/ssb`.
-**Note**: The 2 endpoints below need to be reset after each request the the respective endpoint by repeating Step 2. Step 2 _does not_ need to be done between subsequent requests if they are to different endpoints.
+**Note**: These need to be reset after each request the the respective endpoint by repeating the `POST` request with the session ID. The reset _does not_ need to be done between subsequent requests if they are to different endpoints.
 
 ## `/searchResults`
 ### Required params:
@@ -47,8 +49,8 @@ A JSON object witht he following (relevant) properties:
     "faculty": [
       {
         "bannerId": "906797401",
-        "displayName": "Christopher Biehl",
-        "emailAddress": "cbiehl@temple.edu",
+        "displayName": "<name>",
+        "emailAddress": "<email>",
         "primaryIndicator": true,
       }
     ],
@@ -142,13 +144,26 @@ A JSON object witht he following (relevant) properties:
     }
 ```
 
-# Other Data Links
+***
 
-Base URL for the following endpoints: `https://prd-xereg.temple.edu/StudentRegistrationSsb/ssb/classSearch`
+## The following endpoints all have `/classSearch` prepended:
 
-## `/getTerms`
-This endpoint returns the term codes for using when performing a search for classes. The request params appear to be indices used to slice the array on the server side.
-### Required params:
+### Endpoints that do not require any params:
+
+* ### `/get_campus`
+
+* ### `/get_college`
+
+* ### `/get_attribute`
+
+### Returns
+An array of JSON objects with the following properties:
+* `code` - Abbreviation for the item
+* `description` - The full name of the item
+
+### `/getTerms`
+
+### Required Params
 Key|Value| Notes
 ---|---|---
 `offset`|Any number| While the server will accept any value, it is most useful to leave this value at `1`
@@ -156,11 +171,10 @@ Key|Value| Notes
 
 ### Returns
 An array of JSON objects with the following properties:
-* `code` - A numeric term code for the term
+* `code` - A numeric term code
 * `description` - The full name of the term
 
-## `/get_subject`
-Gets the list of all subjects for which courses are being offered for the term.
+### `/get_subject`
 ### Required params:
 Key|Value| Notes
 ---|---|---
@@ -173,48 +187,26 @@ An array of JSON objects with the following properties:
 * `code` - The abbreviation code for the subject
 * `description` - The subject name
 
-## `/get_instructor`
+### `/get_instructor`
 ### Required params:
 Key|Value| Notes
 ---|---|---
 `term`|A valid term code
 `offset`|Any _positive_ number| Should be set to `1`
-`max`|Any _positive_ number| This endpoint deviates from the previous ones, which all accept -1 to return all items. Here you must specify a positive `max` value. There are between 3-4k instructors at Temple so setting this value to 4000 should return everyone. **Note**: the request time increases quickly with a large value
+`max`|Any _positive_ number| This endpoint deviates from the previous ones, which all accept -1 to return all items. Here you must specify a positive `max` value. **Note**: the request time increases quickly with a large value. Timings point to `100` being the best ratio of amount of data vs response time
 
 ### Returns
 An array of JSON objects with the following properties:
 * `code` - A numerical ID code for the given instructor
 * `description` - The instructor's name
 
-
 ***
-### The following requests do not require any params:
-
-## `/get_campus`
-
-### Returns
-An array of JSON objects with the following properties:
-* `code` - The campus code
-* `description` - The campus name
-
-## `/get_college`
-
-### Returns
-An array of JSON objects with the following properties:
-* `code` - The college code
-* `description` - The college name
-
-## `/get_attribute`
-
-### Returns
-An array of JSON objects with the following properties:
-* `code` - The attribute code
-* `description` - The attribute name
 
 # Codes
-<h2 id=term>Term Codes</h2>
-Term codes adhere to the following pattern:
-`year` + a 2 digit suffix depending on the semester:
+## Term Codes
+Term codes adhere to the following pattern: 
+
+`yyyy` + a 2 digit suffix depending on the semester:
 
 Semester | Suffix
 ---|---
