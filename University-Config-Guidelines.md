@@ -1,3 +1,6 @@
 Submissions and pull requests for new university configurations and updates to existing ones are always welcome. Please follow the documentation below for creating a configuration file for your university/college. 
 
 **Please test your configuration with the current version of BannerJS before submitting a pull request**. While I will test all new configurations regardless, it is in everyone's best interest if the configuration has been tested before submitting a pull request, that way I am simply double-checking that everything works and can approve the merge.
+
+## [URL scheme](https://github.com/schedulemaker/bannerjs/wiki/URL-Endpoints)
+While most universities documented follow the same URL scheme as documented on the wiki, there are a few exceptions. First make sure the Banner site for your school follows the same URL scheme for the various endpoints. You can verify this by using your browser's developer tools `Network` tab to view outgoing requests. In the future, I plan to add support for overriding the URL scheme for those schools that require it.
