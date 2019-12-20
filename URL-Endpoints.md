@@ -8,17 +8,15 @@ Varies by school, see the config file for each university to find this.
 ***
 The following 2 endpoints require both a session ID and cookie be sent with the request. Perform a POST request to `<base URL>/StudentRegistrationSsb/ssb/term/search` with the following params:
    * `term` - a valid term code
-   * `uniqueSessionId` - can be _any_ value, including an empty string. BannerJS uses the current time and random number generation to ensure uniqueness (important when performing concurrent requests in some methods).
 
 and save the values from the `set-cookie` header. Use the cookie value when performing a request to the following endpoints.
 
-**Note**: These need to be reset after each request the the respective endpoint by repeating the `POST` request with the session ID. The reset _does not_ need to be done between subsequent requests if they are to different endpoints.
+**Note**: These need to be reset after each request the the respective endpoint by repeating the `POST` request. The reset _does not_ need to be done between subsequent requests if they are to different endpoints.
 
 ## `/searchResults`
 ### Required params:
 Key|Value| Notes
 ---|---|---
-`uniqueSessionId`|Literally anything, as long as it is used in both the `POST` and `GET` requests
 `pageOffset`|Any number| While the server will accept any value, it is most useful to leave this value at `0`
 `pageMaxSize`|Any number| While the server will accept any value, it is most useful to leave this value at `-1`
 `txt_term`|A valid term code
@@ -89,7 +87,6 @@ A JSON object witht he following (relevant) properties:
 ### Required params:
 Key|Value| Notes
 ---|---|---
-`uniqueSessionId`|Literally anything, as long as it is used in both the `POST` and `GET` requests
 `pageOffset`|Any number| While the server will accept any value, it is most useful to leave this value at `0`
 `pageMaxSize`|`-1` OR (`1-500`)| The server will return at most 500 results in a single request. `-1` can be used if requesting a single subject to return all results
 `txt_term`|A valid term code
