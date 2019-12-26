@@ -6,7 +6,7 @@ Varies by school, see the config file for each university to find this.
 `/StudentRegistrationSsb/ssb`
 
 ***
-The following 2 endpoints require both a session ID and cookie be sent with the request. Perform a POST request to `<base URL>/StudentRegistrationSsb/ssb/term/search` with the following params:
+The following 2 endpoints require both a session ID and cookie be sent with the request. Perform a GET or POST request to `<base URL>/StudentRegistrationSsb/ssb/term/search` with the following params:
    * `term` - a valid term code
 
 and save the values from the `set-cookie` header. Use the cookie value when performing a request to the following endpoints.
