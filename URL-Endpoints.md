@@ -203,13 +203,4 @@ An array of JSON objects with the following properties:
 ## Term Codes
 Term codes adhere to the following pattern: 
 
-`yyyy` + a 2 digit suffix depending on the semester:
-
-Semester | Suffix
----|---
-Spring|`03`
-Summer 1|`20`
-Summer 2|`26`
-Fall|`36`
-
-**Example**: Spring 2020 is `202003`
+`yyyy` + a 2 digit suffix depending on the semester. Varies by school. Term codes can be obtained through the `getTerms()` method.
