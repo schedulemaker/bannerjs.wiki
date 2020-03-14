@@ -171,18 +171,21 @@ An array of JSON objects with the following properties:
 * `code` - A numeric term code
 * `description` - The full name of the term
 
-### `/get_subject`
-### Required params:
+### Endpoints that require the following params:
 Key|Value| Notes
 ---|---|---
 `term`|A valid term code
 `offset`|Any number| While the server will accept any value, it is most useful to leave this value at `1`
 `max`|Any number| While the server will accept any value, it is most useful to leave this value at `-1`
 
+* ### `/get_subject`
+
+* ### `/get_subjectcoursecombo`
+
 ### Returns
 An array of JSON objects with the following properties:
-* `code` - The abbreviation code for the subject
-* `description` - The subject name
+* `code` - Abbreviation for the item
+* `description` - The full name of the item
 
 ### `/get_instructor`
 ### Required params:
