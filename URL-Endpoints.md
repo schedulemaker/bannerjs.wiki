@@ -141,6 +141,16 @@ A JSON object witht he following (relevant) properties:
     }
 ```
 
+### `/searchResults/getcourseDescription`
+### Required params:
+Key|Value| Notes
+---|---|---
+`term`|A valid term code
+`courseReferenceNumber`|A valid CRN| 
+
+### Returns
+A string containing the course description
+
 ***
 
 ## The following endpoints all have `/classSearch` prepended:
@@ -199,6 +209,7 @@ Key|Value| Notes
 An array of JSON objects with the following properties:
 * `code` - A numerical ID code for the given instructor
 * `description` - The instructor's name
+
 
 ***
 
