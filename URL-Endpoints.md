@@ -21,7 +21,7 @@ Key|Value| Notes
 `pageMaxSize`|Any number| While the server will accept any value, it is most useful to leave this value at `-1`
 `txt_term`|A valid term code
 `txt_subject`|One or more subject codes concatenated with a comma|If sending raw, make sure to URL encode
-`chk_open_only`|`true`, or do not include with request|Determines whether the server will send back sections that are full or not
+`chk_open_only`|`true`, or blank|Determines whether the server will send back sections that are full or not
 
 ### Returns
 A JSON object witht he following (relevant) properties:
