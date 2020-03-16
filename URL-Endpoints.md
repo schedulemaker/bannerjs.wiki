@@ -163,6 +163,12 @@ A string containing the course description
 
 * ### `/get_attribute`
 
+* ### `/get_instructionalMethod`
+
+* ### `/get_partOfTerm`
+
+* ### `/get_session`
+
 ### Returns
 An array of JSON objects with the following properties:
 * `code` - Abbreviation for the item
