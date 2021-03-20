@@ -17,8 +17,8 @@ and save the values from the `set-cookie` header. Use the cookie value when perf
 ### Required params:
 Key|Value| Notes
 ---|---|---
-`pageOffset`|Any number| While the server will accept any value, it is most useful to leave this value at `0`
-`pageMaxSize`|Any number| While the server will accept any value, it is most useful to leave this value at `-1`
+`pageOffset`|Any number| While the server will accept any value, it is most useful to leave this value at `0`. If paginating results, note that this number represents the number of _results_ offset by, _not_ the page number
+`pageMaxSize`|`-1` OR (`1-500`)| The server will return at most 500 results in a single request. `-1` can be used if requesting a single subject to return all results
 `txt_term`|A valid term code
 `txt_subject`|One or more subject codes concatenated with a comma|If sending raw, make sure to URL encode
 `chk_open_only`|`true`, or blank|Determines whether the server will send back sections that are full or not
